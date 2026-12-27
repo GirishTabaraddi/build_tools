@@ -1,0 +1,9 @@
+# Normalise line endings in the repo; pick the right ones on checkout.
+* text=auto
+
+# Must be LF, or bash fails with: $'\r': command not found
+*.sh   text eol=lf
+*.py   text eol=lf
+# Must be CRLF for cmd.exe
+*.cmd  text eol=crlf
+*.bat  text eol=crlf

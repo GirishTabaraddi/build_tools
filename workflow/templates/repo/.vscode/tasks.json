@@ -1,0 +1,82 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "New unit",
+            "type": "shell",
+            "command": "${workspaceFolder}/build_tools/workflow/ws.sh",
+            "args": ["new", "${input:unitName}", "--lang", "${input:language}"],
+            "windows": {
+                "command": "${workspaceFolder}\\build_tools\\workflow\\ws.cmd",
+                "args": ["new", "${input:unitName}", "--lang", "${input:language}"],
+                "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build unit",
+            "type": "shell",
+            "command": "${workspaceFolder}/build_tools/workflow/ws.sh",
+            "args": ["build", "${input:unitName}", "--type", "${input:buildType}"],
+            "windows": {
+                "command": "${workspaceFolder}\\build_tools\\workflow\\ws.cmd",
+                "args": ["build", "${input:unitName}", "--type", "${input:buildType}"],
+                "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+            },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Run unit",
+            "type": "shell",
+            "command": "${workspaceFolder}/build_tools/workflow/ws.sh",
+            "args": ["run", "${input:unitName}", "--type", "${input:buildType}"],
+            "windows": {
+                "command": "${workspaceFolder}\\build_tools\\workflow\\ws.cmd",
+                "args": ["run", "${input:unitName}", "--type", "${input:buildType}"],
+                "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+            },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Clean build",
+            "type": "shell",
+            "command": "${workspaceFolder}/build_tools/workflow/ws.sh",
+            "args": ["clean", "--type", "${input:cleanScope}"],
+            "windows": {
+                "command": "${workspaceFolder}\\build_tools\\workflow\\ws.cmd",
+                "args": ["clean", "--type", "${input:cleanScope}"],
+                "options": { "shell": { "executable": "cmd.exe", "args": ["/d", "/c"] } }
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "unitName",
+            "type": "promptString",
+            "description": "Unit name (folder in @UNITS_DIR@/), e.g. two_sum"
+        },
+        {
+            "id": "language",
+            "type": "pickString",
+            "description": "Language of the new unit",
+            "options": ["cpp", "c"],
+            "default": "@DEFAULT_LANG@"
+        },
+        {
+            "id": "buildType",
+            "type": "pickString",
+            "description": "Build type",
+            "options": ["debug", "release"],
+            "default": "debug"
+        },
+        {
+            "id": "cleanScope",
+            "type": "pickString",
+            "description": "What to clean",
+            "options": ["all", "debug", "release"],
+            "default": "all"
+        }
+    ]
+}

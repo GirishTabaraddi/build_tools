@@ -1,0 +1,6 @@
+{
+    "units_dir": "@UNITS_DIR@",
+    "c_standard": @C_STANDARD@,
+    "cxx_standard": @CXX_STANDARD@,
+    "default_lang": "@DEFAULT_LANG@"
+}
