@@ -1,3 +1,4 @@
 Python/**/*.pem
 Python/**/*.key
 **/__pycache__/
+Python312-linux/python/share/terminfo/

@@ -82,6 +82,7 @@ Rules for units:
 - A folder without sources in `src/` is skipped. New files are picked up automatically on the next build.
 - Output: `build/<preset>/bin/<unit>/`, where `<preset>` is `linux-debug`, `linux-release`, `windows-debug` or `windows-release`.
 - Warnings are on (`-Wall -Wextra -Wpedantic`); standards come from `ws.json` (currently C@C_STANDARD@ and C++@CXX_STANDARD@).
+- **Windows uses MinGW GCC 6.3.0 (32-bit):** C++14 is complete, C++17 only partial (no `std::optional`, `std::string_view`, `std::filesystem`, ...). If this repo must build on Windows, keep `cxx_standard` in `ws.json` at 14 or lower.
 
 ---
 
@@ -97,7 +98,7 @@ cd @PROJECT_NAME@
 ```
 
 Already cloned without `--recurse-submodules`: `git submodule update --init build_tools`.
-`build_tools` is large (about 720 MB, it holds toolchains for other projects too); `--depth 1` reduces the download.
+`build_tools` is large (roughly 600 MB plus LFS files, because it holds toolchains for other projects too); `--depth 1` reduces the download.
 `build_tools` only contains a Windows C/C++ compiler, so Linux uses the system `gcc`/`g++`.
 
 ### Workflow
