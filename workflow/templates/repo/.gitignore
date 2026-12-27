@@ -1,0 +1,7 @@
+# Build output
+build/
+
+# Tooling caches
+.cache/
+compile_commands.json
+CMakeUserPresets.json

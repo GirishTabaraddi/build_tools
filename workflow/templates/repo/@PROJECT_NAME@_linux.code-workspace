@@ -1,0 +1,12 @@
+{
+    "folders": [
+        { "path": "." }
+    ],
+    "settings": {
+        "cmake.cmakePath": "${workspaceFolder}/build_tools/CMake-linux/bin/cmake",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.env.linux": {
+            "PATH": "${workspaceFolder}/build_tools/CMake-linux/bin:${workspaceFolder}/build_tools/ninja-linux:${env:PATH}"
+        }
+    }
+}
